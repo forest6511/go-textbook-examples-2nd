@@ -1,0 +1,12 @@
+version: "2"
+linters:
+  default: standard
+  exclusions:
+    rules:
+      # panic を見せるための例。nil マップへの代入はわざと書いている
+      - path: ch06-slices-maps/nilmap/main.go
+        linters: [staticcheck]
+        text: SA5000
+      - path: nilmap/main.go
+        linters: [staticcheck]
+        text: SA5000

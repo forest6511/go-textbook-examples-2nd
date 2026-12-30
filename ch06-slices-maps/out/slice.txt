@@ -1,0 +1,6 @@
+[Go Rust] 長さ: 2
+[Go Rust Python] 長さ: 3
+先頭: Go
+0 Go
+1 Rust
+2 Python

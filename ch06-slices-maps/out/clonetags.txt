@@ -1,0 +1,4 @@
+saved:  [{Go公式 [rust docs]}]
+copied: [{変更後 [rust docs]}]
+saved:  [{Go公式 [rust docs]}]
+copied: [{変更後 [python docs]}]
