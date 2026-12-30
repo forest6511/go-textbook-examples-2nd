@@ -15,5 +15,6 @@ go run ./share
 - [ch04-functions](ch04-functions/) 第4章 関数
 - [ch05-structs-pointers-methods](ch05-structs-pointers-methods/) 第5章 構造体・ポインタ・メソッド
 - [ch06-slices-maps](ch06-slices-maps/) 第6章 スライスとマップ
+- [ch07-interfaces](ch07-interfaces/) 第7章 インターフェース
 
 `broken` ディレクトリには、わざとエラーにした例があります。`out` ディレクトリには、本に載せた実行結果があります。

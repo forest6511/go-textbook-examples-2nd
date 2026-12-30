@@ -1,0 +1,4 @@
+# example.com/hello
+./main.go:19:17: cannot use History{} (value of struct type History)
+as Sender value in variable declaration: History does not implement
+Sender (method Send has pointer receiver)

@@ -1,0 +1,6 @@
+# example.com/hello
+./main.go:16:17: cannot use Mail{} (value of struct type Mail) as
+Sender value in variable declaration: Mail does not implement Sender
+(wrong type for method Send)
+		have Send(string)
+		want Send(string) error

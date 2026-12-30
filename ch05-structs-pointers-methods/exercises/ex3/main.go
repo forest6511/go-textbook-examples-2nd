@@ -34,9 +34,14 @@ func (w *Wallet) Pay(yen int) error {
 // #region use
 func main() {
 	var w Wallet
-	fmt.Println(w.Deposit(1000), w.balance)
-	fmt.Println(w.Pay(300), w.balance)
-	fmt.Println(w.Pay(900), w.balance)
+	err := w.Deposit(1000)
+	fmt.Println(err, w.balance)
+
+	err = w.Pay(300)
+	fmt.Println(err, w.balance)
+
+	err = w.Pay(900)
+	fmt.Println(err, w.balance)
 }
 
 // #endregion

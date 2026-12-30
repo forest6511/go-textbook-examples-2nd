@@ -17,3 +17,10 @@ linters:
       - path: (valuerecv|exercises/ex1)/main.go
         linters: [staticcheck]
         text: SA4005
+      # 書き込みのエラーは第8章で扱うので、ここでは調べない
+      - path: writer/main.go
+        linters: [errcheck]
+      # nil ポインタを入れたインターフェースが nil にならないことを見せる例
+      - path: nilinterface/main.go
+        linters: [staticcheck]
+        text: SA4023
