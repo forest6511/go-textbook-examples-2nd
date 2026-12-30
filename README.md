@@ -1,13 +1,32 @@
 # Go言語の教科書 第2版 サンプルコード
 
-『Go言語の教科書: 基礎からWebアプリ開発まで』第2版のサンプルコードです。Go 1.27 以降で動きます。
+書籍『Go言語の教科書: 基礎からWebアプリ開発まで』第2版のサンプルコードです。本に載せたコードと実行結果がすべて入っています。
 
-章ごとにディレクトリが分かれています。章のディレクトリに移って、例の名前を付けて実行します。
+## 準備
+
+Go 1.27 以降が必要です。`go version` で確かめてください。入れ方は、本の 1-1 にあります。
+
+```bash
+git clone https://github.com/forest6511/go-textbook-examples-2nd.git
+cd go-textbook-examples-2nd
+```
+
+## 使い方
+
+本のコードの上には `ch06-slices-maps/share/main.go` のような名前が書いてあります。これが、このページの中の場所です。
+
+章のディレクトリに移って、例の名前を付けて実行します。
 
 ```bash
 cd ch06-slices-maps
 go run ./share
 ```
+
+本に「（抜粋）」「（続き）」とあるコードは、ファイルの一部です。全体は、このページで見られます。
+
+## 章の一覧
+
+章のページを開くと、本の節・コード・実行結果の対応が見られます。
 
 - [ch01-hello](ch01-hello/) 第1章 Goを動かす
 - [ch02-variables-types](ch02-variables-types/) 第2章 変数と型
@@ -24,6 +43,18 @@ go run ./share
 - [ch13-packages](ch13-packages/) 第13章 パッケージとモジュール
 - [ch14-http-server](ch14-http-server/) 第14章 HTTPサーバー
 - [ch15-database](ch15-database/) 第15章 データベースとREST API
-- [ch16-bookmark-app](ch16-bookmark-app/) 第16章 ブックマーク管理アプリ
+- [ch16-bookmark-app](ch16-bookmark-app/) 第16章 実践: ブックマーク管理アプリ
 
-`broken` ディレクトリには、わざとエラーにした例があります。`out` ディレクトリには、本に載せた実行結果があります。
+## ディレクトリの名前
+
+- `broken`: わざとエラーにした例。エラーの読み方を本で説明しています
+- `exercises`: 演習の答え
+- `out`: 本に載せた実行結果。時刻や処理時間は、実行するたびに変わります
+
+## 注意
+
+学習用のコードです。第16章のアプリにはログインの機能が無いので、自分のパソコンの中だけで動かしてください。
+
+## ライセンス
+
+[MIT License](LICENSE)
