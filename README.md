@@ -9,4 +9,9 @@ cd ch06-slices-maps
 go run ./share
 ```
 
+- [ch01-hello](ch01-hello/) 第1章 Goを動かす
+- [ch02-variables-types](ch02-variables-types/) 第2章 変数と型
+- [ch03-control-flow](ch03-control-flow/) 第3章 条件分岐と繰り返し
 - [ch06-slices-maps](ch06-slices-maps/) 第6章 スライスとマップ
+
+`broken` ディレクトリには、わざとエラーにした例があります。`out` ディレクトリには、本に載せた実行結果があります。
