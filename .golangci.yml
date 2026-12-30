@@ -10,3 +10,6 @@ linters:
       - path: nilmap/main.go
         linters: [staticcheck]
         text: SA5000
+      # 読むだけのファイルは、Close のエラーを調べなくてよい
+      - linters: [errcheck]
+        source: 'defer f\.Close\(\)'
