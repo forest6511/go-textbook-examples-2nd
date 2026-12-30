@@ -1,0 +1,2 @@
+# example.com/hello
+./main.go:7:8: syntax error: unexpected ++ at end of statement

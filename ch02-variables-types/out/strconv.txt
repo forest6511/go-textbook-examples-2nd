@@ -1,0 +1,3 @@
+43 <nil>
+変換できない: strconv.Atoi: parsing "42円": invalid syntax
+42円
