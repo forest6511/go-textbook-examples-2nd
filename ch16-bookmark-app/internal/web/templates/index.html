@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>ブックマーク</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<!-- #region search -->
+<h1><a href="/">ブックマーク</a></h1>
+<form class="search">
+  <input name="q" value="{{.Query.Text}}" placeholder="題名で検索">
+  {{with .Query.Tag}}
+  <input type="hidden" name="tag" value="{{.}}">
+  {{end}}
+  <button>検索</button>
+  <a class="add" href="/bookmarks/new">追加</a>
+</form>
+<!-- #endregion -->
+<!-- #region list -->
+{{with .Query.Tag}}
+<p>タグ: {{.}} <a href="/">すべて表示</a></p>
+{{end}}
+<ul>
+{{range .Bookmarks}}
+<li>
+  <a href="{{.URL}}">{{.Title}}</a>
+  {{range .Tags}}<a class="tag" href="/?tag={{.}}">{{.}}</a>{{end}}
+  <form method="post" action="/bookmarks/{{.ID}}/delete">
+    <a href="/bookmarks/{{.ID}}/edit">編集</a> <button>削除</button>
+  </form>
+</li>
+{{else}}
+<li>ありません</li>
+{{end}}
+</ul>
+<!-- #endregion -->
+</body>
+</html>

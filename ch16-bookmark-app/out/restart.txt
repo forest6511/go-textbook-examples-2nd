@@ -1,0 +1,3 @@
+$ ./bm list
+1 Go公式 https://go.dev/ [go web]
+2 無いページ https://go.dev/no-such-page []

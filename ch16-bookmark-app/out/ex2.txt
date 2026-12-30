@@ -1,0 +1,8 @@
+$ go run ./exercises/ex2
+3 <nil>
+$ BM_LIMIT=8 go run ./exercises/ex2
+8 <nil>
+$ BM_LIMIT=0 go run ./exercises/ex2
+0 BM_LIMIT: 0 は1以上ではありません
+$ BM_LIMIT=abc go run ./exercises/ex2
+0 BM_LIMIT: strconv.Atoi: parsing "abc": invalid syntax
