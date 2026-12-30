@@ -15,7 +15,7 @@ func (h *handler) apiList(w http.ResponseWriter, r *http.Request) {
 		writeError(w, r, err)
 		return
 	}
-	writeJSON(w, http.StatusOK, list)
+	writeJSON(w, r, http.StatusOK, list)
 }
 
 func pathID(r *http.Request) (int64, error) {
@@ -42,7 +42,7 @@ func (h *handler) apiGet(w http.ResponseWriter, r *http.Request) {
 		writeError(w, r, err)
 		return
 	}
-	writeJSON(w, http.StatusOK, b)
+	writeJSON(w, r, http.StatusOK, b)
 }
 
 // #endregion
@@ -69,7 +69,7 @@ func (h *handler) apiAdd(w http.ResponseWriter, r *http.Request) {
 		writeError(w, r, err)
 		return
 	}
-	writeJSON(w, http.StatusCreated, b)
+	writeJSON(w, r, http.StatusCreated, b)
 }
 
 // #endregion

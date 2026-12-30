@@ -4,4 +4,4 @@ $ ./bm add -title 無いページ -url https://go.dev/no-such-page
 追加した番号: 2
 $ curl "localhost:8000/api/bookmarks?tag=web"
 [{"id":1,"title":"Go公式","url":"https://go.dev/","tags":["go","web"]
-,"created_at":"2026-12-30T11:11:35.25884+09:00"}]
+,"created_at":"2026-12-30T11:16:50.187488+09:00"}]

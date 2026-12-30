@@ -1,4 +1,4 @@
-time=2026-12-30T11:11:35.759+09:00 level=INFO msg=リクエスト
-method=GET path=/bookmarks/9/edit status=404 time=171.833µs
-request_id=1c453b39-232d-48c7-b91a-1d55d9a8e7f3
-time=2026-12-30T11:11:35.760+09:00 level=INFO msg=終了します
+time=2026-12-30T11:16:50.764+09:00 level=INFO msg=リクエスト
+method=GET path=/bookmarks/9/edit status=404 time=191.167µs
+request_id=607ceb7b-dac5-42c0-9c73-27ccd99f30e7
+time=2026-12-30T11:16:50.764+09:00 level=INFO msg=終了します

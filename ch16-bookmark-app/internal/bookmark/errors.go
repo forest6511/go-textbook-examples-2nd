@@ -33,6 +33,14 @@ func (b Bookmark) Validate() error {
 			Reason: "http:// か https:// で始めてください",
 		}
 	}
+	for _, tag := range b.Tags {
+		f := strings.Fields(tag)
+		if len(f) != 1 || f[0] != tag {
+			return &InputError{
+				Field: "tags", Reason: "空のタグか、空白が入っています",
+			}
+		}
+	}
 	return nil
 }
 

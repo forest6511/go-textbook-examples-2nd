@@ -24,7 +24,7 @@ func (h *handler) apiUpdate(w http.ResponseWriter, r *http.Request) {
 		writeError(w, r, err)
 		return
 	}
-	writeJSON(w, http.StatusOK, b)
+	writeJSON(w, r, http.StatusOK, b)
 }
 
 // #endregion

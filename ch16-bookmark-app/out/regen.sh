@@ -48,14 +48,15 @@ curl -s -o "$work/check" localhost:8000/bookmarks/9/edit
 stop
 tail -n 2 "$work/log" | save log
 start
-show './bm list' | save restart
+show 'curl localhost:8000/api/bookmarks' | save restart
 stop
 
 for target in darwin/arm64 linux/amd64 windows/amd64; do
   GOOS="${target%/*}" GOARCH="${target#*/}" \
-    go build -o "$work/bm-${target%/*}" ./cmd/server
+    go build -o "$work/server-${target%/*}" ./cmd/server
 done
-(cd "$work" && file bm-darwin bm-linux bm-windows) |
+mv "$work/server-windows" "$work/server-windows.exe"
+(cd "$work" && file server-darwin server-linux server-windows.exe) |
   sed -E 's/, (dynamically|statically) .*//; s/, [0-9]+ sections//' | save build
 go run ./exercises/ex1 | save ex1
 {

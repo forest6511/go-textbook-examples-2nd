@@ -1,3 +1,3 @@
-2026/12/30 11:04:41 INFO 起動します url=http://localhost:8000
-2026/12/30 11:04:41 ERROR サーバーのエラー err="listen tcp
+2026/12/30 11:16:37 INFO 起動します url=http://localhost:8000
+2026/12/30 11:16:37 ERROR サーバーのエラー err="listen tcp
 127.0.0.1:8000: bind: address already in use"

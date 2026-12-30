@@ -45,6 +45,7 @@ func main() {
 	ctx, stop := signal.NotifyContext(
 		context.Background(), os.Interrupt)
 	defer stop()
+	context.AfterFunc(ctx, stop) // 2回目の Ctrl+C で、すぐに終わる
 	if err := run(ctx, loadConfig()); err != nil {
 		slog.Error("サーバーのエラー", "err", err)
 		os.Exit(1)

@@ -3,7 +3,7 @@ $ curl localhost:8000/api/bookmarks
 $ curl localhost:8000/api/bookmarks \
   -d '{"title":"Go公式","url":"https://go.dev/","tags":["go"]}'
 {"id":1,"title":"Go公式","url":"https://go.dev/","tags":["go"],"creat
-ed_at":"2026-12-30T11:04:41.236713+09:00"}
+ed_at":"2026-12-30T11:16:37.216992+09:00"}
 $ curl localhost:8000/api/bookmarks/1
 {"id":1,"title":"Go公式","url":"https://go.dev/","tags":["go"],"creat
-ed_at":"2026-12-30T11:04:41.236713+09:00"}
+ed_at":"2026-12-30T11:16:37.216992+09:00"}

@@ -1,8 +1,8 @@
-2026/12/30 11:04:41 INFO 起動します url=http://localhost:8000
-2026/12/30 11:04:41 INFO リクエスト method=GET path=/api/bookmarks/9
-status=404 time=80.417µs
-2026/12/30 11:04:41 INFO リクエスト method=GET
-path=/api/bookmarks/abc status=400 time=57.417µs
-2026/12/30 11:04:41 INFO リクエスト method=POST path=/bookmarks
-status=303 time=47.458µs
-2026/12/30 11:04:41 INFO 終了します
+2026/12/30 11:16:37 INFO 起動します url=http://localhost:8000
+2026/12/30 11:16:37 INFO リクエスト method=GET path=/api/bookmarks/9
+status=404 time=88.75µs
+2026/12/30 11:16:37 INFO リクエスト method=GET
+path=/api/bookmarks/abc status=400 time=15.083µs
+2026/12/30 11:16:37 INFO リクエスト method=POST path=/bookmarks
+status=303 time=49.542µs
+2026/12/30 11:16:37 INFO 終了します

@@ -12,17 +12,19 @@ import (
 // #region write
 const internalError = "サーバー内部のエラー"
 
-func writeJSON(w http.ResponseWriter, status int, v any) {
+func writeJSON(
+	w http.ResponseWriter, r *http.Request, status int, v any,
+) {
 	data, err := json.Marshal(v)
 	if err != nil {
-		slog.Error("JSONにできない", "err", err)
+		slog.ErrorContext(r.Context(), "JSONにできない", "err", err)
 		http.Error(w, internalError, http.StatusInternalServerError)
 		return
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
 	if _, err := w.Write(append(data, '\n')); err != nil {
-		slog.Warn("応答を送れない", "err", err)
+		slog.WarnContext(r.Context(), "応答を送れない", "err", err)
 	}
 }
 
@@ -46,7 +48,7 @@ func errorStatus(r *http.Request, err error) (int, string) {
 
 func writeError(w http.ResponseWriter, r *http.Request, err error) {
 	status, message := errorStatus(r, err)
-	writeJSON(w, status, map[string]string{"error": message})
+	writeJSON(w, r, status, map[string]string{"error": message})
 }
 
 // #endregion

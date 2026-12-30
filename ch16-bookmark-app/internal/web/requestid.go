@@ -38,4 +38,12 @@ func (h LogHandler) Handle(
 	return h.Handler.Handle(ctx, r)
 }
 
+func (h LogHandler) WithAttrs(attrs []slog.Attr) slog.Handler {
+	return LogHandler{h.Handler.WithAttrs(attrs)}
+}
+
+func (h LogHandler) WithGroup(name string) slog.Handler {
+	return LogHandler{h.Handler.WithGroup(name)}
+}
+
 // #endregion

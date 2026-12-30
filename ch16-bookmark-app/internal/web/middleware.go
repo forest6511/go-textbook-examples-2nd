@@ -52,7 +52,7 @@ func recovery(next http.Handler) http.Handler {
 			if v := recover(); v != nil {
 				slog.ErrorContext(r.Context(), "panic",
 					"value", v, "path", r.URL.Path)
-				writeJSON(w, http.StatusInternalServerError,
+				writeJSON(w, r, http.StatusInternalServerError,
 					map[string]string{"error": internalError})
 			}
 		}()

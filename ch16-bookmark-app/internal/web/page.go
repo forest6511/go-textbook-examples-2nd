@@ -51,7 +51,7 @@ func (h *handler) find(
 	if err != nil {
 		return nil, q, err
 	}
-	return bookmark.Filter(list, q), q, nil
+	return bookmark.Search(list, q), q, nil
 }
 
 func (h *handler) index(w http.ResponseWriter, r *http.Request) {

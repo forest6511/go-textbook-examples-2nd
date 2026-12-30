@@ -12,6 +12,7 @@ import (
 func TestRequestIDInLog(t *testing.T) {
 	var buf bytes.Buffer
 	logger := slog.New(LogHandler{slog.NewTextHandler(&buf, nil)})
+	logger = logger.With("app", "bm")
 	h := requestID(http.HandlerFunc(
 		func(w http.ResponseWriter, r *http.Request) {
 			logger.InfoContext(r.Context(), "テスト")

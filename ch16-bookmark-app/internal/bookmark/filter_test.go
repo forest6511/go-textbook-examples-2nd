@@ -3,7 +3,7 @@ package bookmark
 import "testing"
 
 // #region table
-func TestFilter(t *testing.T) {
+func TestSearch(t *testing.T) {
 	list := []Bookmark{
 		{ID: 1, Title: "Go公式", Tags: []string{"go", "web"}},
 		{ID: 2, Title: "SQLite", Tags: []string{"db"}},
@@ -24,7 +24,7 @@ func TestFilter(t *testing.T) {
 	// #region run
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got := Filter(list, tt.q)
+			got := Search(list, tt.q)
 			if len(got) != len(tt.want) {
 				t.Fatalf("%d 件, want %d 件", len(got), len(tt.want))
 			}

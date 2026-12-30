@@ -1,3 +1,5 @@
-$ ./bm list
-1 Go公式 https://go.dev/ [go web]
-2 無いページ https://go.dev/no-such-page []
+$ curl localhost:8000/api/bookmarks
+[{"id":1,"title":"Go公式","url":"https://go.dev/","tags":["go","web"]
+,"created_at":"2026-12-30T11:16:50.187488+09:00"},{"id":2,"title":"無
+いページ","url":"https://go.dev/no-such-page","tags":[],"created_at":
+"2026-12-30T11:16:50.198786+09:00"}]

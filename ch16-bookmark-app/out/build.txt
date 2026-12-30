@@ -1,3 +1,4 @@
-bm-darwin:  Mach-O 64-bit executable arm64
-bm-linux:   ELF 64-bit LSB executable, x86-64, version 1 (SYSV)
-bm-windows: PE32+ executable (console) x86-64, for MS Windows
+server-darwin:      Mach-O 64-bit executable arm64
+server-linux:       ELF 64-bit LSB executable, x86-64, version 1
+(SYSV)
+server-windows.exe: PE32+ executable (console) x86-64, for MS Windows
