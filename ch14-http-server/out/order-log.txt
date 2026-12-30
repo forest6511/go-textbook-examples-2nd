@@ -1,0 +1,2 @@
+http: superfluous response.WriteHeader call from main.wrong
+(main.go:10)

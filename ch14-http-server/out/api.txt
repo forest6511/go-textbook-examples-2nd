@@ -1,0 +1,10 @@
+$ curl localhost:8000/api/bookmarks
+[]
+$ curl -d '{"title":"Go公式","url":"https://go.dev/","tags":["go"]}'
+\
+  localhost:8000/api/bookmarks
+{"id":1,"title":"Go公式","url":"https://go.dev/","tags":["go"],"creat
+ed_at":"2026-12-30T10:58:34.408298+09:00"}
+$ curl localhost:8000/api/bookmarks/1
+{"id":1,"title":"Go公式","url":"https://go.dev/","tags":["go"],"creat
+ed_at":"2026-12-30T10:58:34.408298+09:00"}

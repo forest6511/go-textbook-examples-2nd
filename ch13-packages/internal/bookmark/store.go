@@ -3,6 +3,7 @@ package bookmark
 import "context"
 
 // #region interface
+// Store は、ブックマークの保存先
 type Store interface {
 	Add(ctx context.Context, b Bookmark) (Bookmark, error)
 	Get(ctx context.Context, id int64) (Bookmark, error)

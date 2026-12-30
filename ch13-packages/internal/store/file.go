@@ -21,11 +21,13 @@ type fileData struct {
 	Bookmarks []bookmark.Bookmark `json:"bookmarks"`
 }
 
+// File は、JSONファイルに保存する
 type File struct {
 	mu   sync.Mutex
 	name string
 }
 
+// NewFile は、name に保存する File を作る
 func NewFile(name string) *File {
 	return &File{name: name}
 }

@@ -1,0 +1,3 @@
+ok  	example.com/bm/exercises/ex1	(cached)
+ok  	example.com/bm/internal/store	(cached)
+ok  	example.com/bm/internal/web	(cached)

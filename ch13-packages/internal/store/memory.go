@@ -12,12 +12,14 @@ import (
 )
 
 // #region type
+// Memory は、メモリに保存する
 type Memory struct {
 	mu        sync.Mutex
 	bookmarks map[int64]bookmark.Bookmark
 	lastID    int64
 }
 
+// NewMemory は、空の Memory を作る
 func NewMemory() *Memory {
 	return &Memory{bookmarks: map[int64]bookmark.Bookmark{}}
 }

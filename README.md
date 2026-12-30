@@ -22,5 +22,6 @@ go run ./share
 - [ch11-testing](ch11-testing/) 第11章 テスト
 - [ch12-standard-library](ch12-standard-library/) 第12章 標準ライブラリ
 - [ch13-packages](ch13-packages/) 第13章 パッケージとモジュール
+- [ch14-http-server](ch14-http-server/) 第14章 HTTPサーバー
 
 `broken` ディレクトリには、わざとエラーにした例があります。`out` ディレクトリには、本に載せた実行結果があります。

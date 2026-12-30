@@ -1,0 +1,7 @@
+$ curl -i -d title=Go公式 -d url=https://go.dev/ \
+  localhost:8000/bookmarks
+HTTP/1.1 303 See Other
+Location: /
+Date: Wed, 30 Dec 2026 01:58:34 GMT
+Content-Length: 0
+

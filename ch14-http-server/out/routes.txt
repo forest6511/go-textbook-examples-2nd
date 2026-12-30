@@ -1,0 +1,10 @@
+$ curl localhost:8000/bookmarks/7
+番号: 7
+$ curl localhost:8000/bookmarks/new
+登録画面
+$ curl "localhost:8000/search?q=go&page=2"
+q="go" page="2"
+$ curl localhost:8000/none
+404 page not found
+$ curl -X DELETE localhost:8000/bookmarks/7
+Method Not Allowed

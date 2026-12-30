@@ -4,6 +4,7 @@ package bookmark
 import "time"
 
 // #region bookmark
+// Bookmark は、保存するページ1件
 type Bookmark struct {
 	ID        int64     `json:"id"`
 	Title     string    `json:"title"`

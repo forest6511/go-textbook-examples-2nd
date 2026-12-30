@@ -1,0 +1,8 @@
+2026/12/30 10:58:34 INFO 起動します url=http://localhost:8000
+2026/12/30 10:58:34 INFO リクエスト method=GET path=/api/bookmarks/9
+status=404 time=65.292µs
+2026/12/30 10:58:34 INFO リクエスト method=GET
+path=/api/bookmarks/abc status=400 time=57.083µs
+2026/12/30 10:58:34 INFO リクエスト method=POST path=/bookmarks
+status=303 time=40.333µs
+2026/12/30 10:58:34 INFO 終了します

@@ -1,0 +1,8 @@
+$ curl -d '{"title":""}' localhost:8000/api/bookmarks
+{"error":"title: 空です"}
+$ curl -d '{"titel":"Go"}' localhost:8000/api/bookmarks
+{"error":"body: JSONが正しくありません"}
+$ curl localhost:8000/api/bookmarks/9
+{"error":"見つかりません"}
+$ curl localhost:8000/api/bookmarks/abc
+{"error":"id: 整数ではありません"}

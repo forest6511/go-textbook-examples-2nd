@@ -1,0 +1,55 @@
+package main
+
+import (
+	"context"
+	"log/slog"
+	"net/http"
+	"os"
+	"os/signal"
+	"time"
+
+	"example.com/bm/internal/store"
+	"example.com/bm/internal/web"
+)
+
+// #region run
+func run() error {
+	bg := context.Background()
+	ctx, stop := signal.NotifyContext(bg, os.Interrupt)
+	defer stop()
+
+	srv := &http.Server{
+		Addr:              "localhost:8000",
+		Handler:           web.New(store.NewMemory()),
+		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       10 * time.Second,
+		WriteTimeout:      15 * time.Second,
+		IdleTimeout:       60 * time.Second,
+	}
+	failed := make(chan error, 1)
+	go func() { failed <- srv.ListenAndServe() }()
+	slog.Info("起動します", "url", "http://"+srv.Addr)
+
+	select {
+	case err := <-failed:
+		return err
+	case <-ctx.Done():
+		stop() // 2回目の Ctrl+C では、待たずに終わる
+	}
+	slog.Info("終了します")
+	wait, cancel := context.WithTimeout(bg, 10*time.Second)
+	defer cancel()
+	return srv.Shutdown(wait)
+}
+
+// #endregion
+
+// #region main
+func main() {
+	if err := run(); err != nil {
+		slog.Error("サーバーのエラー", "err", err)
+		os.Exit(1)
+	}
+}
+
+// #endregion
