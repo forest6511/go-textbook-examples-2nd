@@ -12,7 +12,7 @@ import (
 func (h *handler) apiList(w http.ResponseWriter, r *http.Request) {
 	list, err := h.store.List(r.Context())
 	if err != nil {
-		writeError(w, err)
+		writeError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, list)
@@ -34,12 +34,12 @@ func pathID(r *http.Request) (int64, error) {
 func (h *handler) apiGet(w http.ResponseWriter, r *http.Request) {
 	id, err := pathID(r)
 	if err != nil {
-		writeError(w, err)
+		writeError(w, r, err)
 		return
 	}
 	b, err := h.store.Get(r.Context(), id)
 	if err != nil {
-		writeError(w, err)
+		writeError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, b)
@@ -58,7 +58,7 @@ type input struct {
 func (h *handler) apiAdd(w http.ResponseWriter, r *http.Request) {
 	var in input
 	if err := readJSON(w, r, &in); err != nil {
-		writeError(w, err)
+		writeError(w, r, err)
 		return
 	}
 	b, err := h.store.Add(r.Context(), bookmark.Bookmark{
@@ -66,7 +66,7 @@ func (h *handler) apiAdd(w http.ResponseWriter, r *http.Request) {
 		CreatedAt: time.Now(),
 	})
 	if err != nil {
-		writeError(w, err)
+		writeError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusCreated, b)

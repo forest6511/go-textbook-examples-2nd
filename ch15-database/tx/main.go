@@ -12,7 +12,7 @@ type execer interface {
 	Exec(query string, args ...any) (sql.Result, error)
 }
 
-// save の2つ目の INSERT は、タグが空なので失敗する
+// save の2つ目の INSERT は、NULL を入れるので失敗する
 func save(e execer) error {
 	_, err := e.Exec("INSERT INTO bookmarks (title) VALUES ('Go')")
 	if err != nil {

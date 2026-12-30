@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"net/url"
 
 	_ "modernc.org/sqlite"
 
@@ -40,10 +41,12 @@ type SQLite struct {
 
 // OpenSQLite は、name を開き、表が無ければ作る
 func OpenSQLite(ctx context.Context, name string) (*SQLite, error) {
-	db, err := sql.Open("sqlite", "file:"+name+options)
+	path := url.URL{Path: name}
+	db, err := sql.Open("sqlite", "file:"+path.EscapedPath()+options)
 	if err != nil {
 		return nil, fmt.Errorf("データベースを開く: %w", err)
 	}
+	db.SetMaxOpenConns(1) // このプログラムの中では、順番に実行する
 	if _, err := db.ExecContext(ctx, schema); err != nil {
 		return nil, errors.Join(
 			fmt.Errorf("表を作る: %w", err), db.Close())
@@ -177,7 +180,7 @@ func notFound(id int64) error {
 // #endregion
 
 // #region change
-// mustChange は、変わった行が無ければ ErrNotFound を返す
+// mustChange は、対象の行が無ければ ErrNotFound を返す
 func mustChange(res sql.Result, id int64) error {
 	n, err := res.RowsAffected()
 	if err != nil {

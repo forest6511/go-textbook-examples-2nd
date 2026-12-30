@@ -24,5 +24,6 @@ go run ./share
 - [ch13-packages](ch13-packages/) 第13章 パッケージとモジュール
 - [ch14-http-server](ch14-http-server/) 第14章 HTTPサーバー
 - [ch15-database](ch15-database/) 第15章 データベースとREST API
+- [ch16-bookmark-app](ch16-bookmark-app/) 第16章 ブックマーク管理アプリ
 
 `broken` ディレクトリには、わざとエラーにした例があります。`out` ディレクトリには、本に載せた実行結果があります。

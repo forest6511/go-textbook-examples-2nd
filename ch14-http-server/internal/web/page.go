@@ -50,13 +50,13 @@ func (h *handler) render(
 ) {
 	list, err := h.store.List(r.Context())
 	if err != nil {
-		pageError(w, err)
+		pageError(w, r, err)
 		return
 	}
 	d.Bookmarks = list
 	var buf bytes.Buffer
 	if err := page.Execute(&buf, d); err != nil {
-		pageError(w, err)
+		pageError(w, r, err)
 		return
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
@@ -66,8 +66,8 @@ func (h *handler) render(
 	}
 }
 
-func pageError(w http.ResponseWriter, err error) {
-	status, message := errorStatus(err)
+func pageError(w http.ResponseWriter, r *http.Request, err error) {
+	status, message := errorStatus(r, err)
 	http.Error(w, message, status)
 }
 
@@ -84,7 +84,7 @@ func (h *handler) index(w http.ResponseWriter, r *http.Request) {
 func (h *handler) create(w http.ResponseWriter, r *http.Request) {
 	r.Body = http.MaxBytesReader(w, r.Body, maxBody)
 	if err := r.ParseForm(); err != nil {
-		pageError(w, bodyError(err))
+		pageError(w, r, bodyError(err))
 		return
 	}
 	d := pageData{Title: r.FormValue("title"),
@@ -101,7 +101,7 @@ func (h *handler) create(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		pageError(w, err)
+		pageError(w, r, err)
 		return
 	}
 	http.Redirect(w, r, "/", http.StatusSeeOther)

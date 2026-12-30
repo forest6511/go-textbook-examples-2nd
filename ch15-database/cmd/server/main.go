@@ -55,7 +55,7 @@ func run(name string) error {
 
 // #region main
 func main() {
-	name := flag.String("db", "bookmarks.db", "データベースのファイル")
+	name := flag.String("db", "bookmarks.db", "保存先")
 	flag.Parse()
 	if err := run(*name); err != nil {
 		slog.Error("サーバーのエラー", "err", err)

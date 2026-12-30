@@ -1,2 +1,2 @@
 ok  	example.com/bm/internal/store	(cached)
-ok  	example.com/bm/internal/web	0.368s
+ok  	example.com/bm/internal/web	(cached)

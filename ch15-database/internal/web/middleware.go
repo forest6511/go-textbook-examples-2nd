@@ -36,7 +36,7 @@ func logging(next http.Handler) http.Handler {
 		start := time.Now()
 		rec := &recorder{ResponseWriter: w}
 		next.ServeHTTP(rec, r)
-		slog.Info("リクエスト",
+		slog.InfoContext(r.Context(), "リクエスト",
 			"method", r.Method, "path", r.URL.Path,
 			"status", rec.status, "time", time.Since(start))
 	}
@@ -50,7 +50,8 @@ func recovery(next http.Handler) http.Handler {
 	h := func(w http.ResponseWriter, r *http.Request) {
 		defer func() {
 			if v := recover(); v != nil {
-				slog.Error("panic", "value", v, "path", r.URL.Path)
+				slog.ErrorContext(r.Context(), "panic",
+					"value", v, "path", r.URL.Path)
 				writeJSON(w, http.StatusInternalServerError,
 					map[string]string{"error": internalError})
 			}

@@ -30,7 +30,7 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 
 // #region error
 // errorStatus は、ステータスコードと外に見せる文を選ぶ
-func errorStatus(err error) (int, string) {
+func errorStatus(r *http.Request, err error) (int, string) {
 	if e, ok := errors.AsType[*bookmark.InputError](err); ok {
 		return http.StatusBadRequest, e.Error()
 	}
@@ -40,12 +40,12 @@ func errorStatus(err error) (int, string) {
 	if errors.Is(err, bookmark.ErrNotFound) {
 		return http.StatusNotFound, "見つかりません"
 	}
-	slog.Error("処理に失敗した", "err", err)
+	slog.ErrorContext(r.Context(), "処理に失敗した", "err", err)
 	return http.StatusInternalServerError, internalError
 }
 
-func writeError(w http.ResponseWriter, err error) {
-	status, message := errorStatus(err)
+func writeError(w http.ResponseWriter, r *http.Request, err error) {
+	status, message := errorStatus(r, err)
 	writeJSON(w, status, map[string]string{"error": message})
 }
 

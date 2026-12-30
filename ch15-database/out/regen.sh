@@ -54,7 +54,7 @@ start_app
 {
   show "curl $api"
   show "curl -i -X DELETE $api/1"
-  show "curl $api/1"
+  show "curl -i $api/1"
 } | save rest2
 stop INT
 go test ./... | grep -v 'no test files' | save test
