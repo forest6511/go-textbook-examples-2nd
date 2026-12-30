@@ -13,3 +13,7 @@ linters:
       # 読むだけのファイルは、Close のエラーを調べなくてよい
       - linters: [errcheck]
         source: 'defer f\.Close\(\)'
+      # 値レシーバで変えても元に反映されないことを見せる例
+      - path: (valuerecv|exercises/ex1)/main.go
+        linters: [staticcheck]
+        text: SA4005

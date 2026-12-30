@@ -1,0 +1,2 @@
+0 Go公式 https://go.dev/ [go 公式]
+true false

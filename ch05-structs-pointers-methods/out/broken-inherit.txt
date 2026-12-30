@@ -1,0 +1,3 @@
+# example.com/hello
+./main.go:20:7: cannot use b (variable of struct type Book) as Item
+value in argument to show

@@ -13,6 +13,7 @@ go run ./share
 - [ch02-variables-types](ch02-variables-types/) 第2章 変数と型
 - [ch03-control-flow](ch03-control-flow/) 第3章 条件分岐と繰り返し
 - [ch04-functions](ch04-functions/) 第4章 関数
+- [ch05-structs-pointers-methods](ch05-structs-pointers-methods/) 第5章 構造体・ポインタ・メソッド
 - [ch06-slices-maps](ch06-slices-maps/) 第6章 スライスとマップ
 
 `broken` ディレクトリには、わざとエラーにした例があります。`out` ディレクトリには、本に載せた実行結果があります。
