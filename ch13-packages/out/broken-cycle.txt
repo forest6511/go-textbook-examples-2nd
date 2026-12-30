@@ -1,0 +1,5 @@
+package example.com/hello
+        imports example.com/hello/order from main.go
+        imports example.com/hello/customer from order.go
+        imports example.com/hello/order from customer.go: import
+cycle not allowed

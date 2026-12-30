@@ -1,0 +1,3 @@
+package example.com/hello
+        main.go:6:2: use of internal package
+example.com/hello/shop/internal/secret not allowed

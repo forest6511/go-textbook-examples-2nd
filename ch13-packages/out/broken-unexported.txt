@@ -1,0 +1,2 @@
+# example.com/hello
+./main.go:10:20: undefined: price.taxPercent

@@ -21,5 +21,6 @@ go run ./share
 - [ch10-concurrency](ch10-concurrency/) 第10章 並行処理
 - [ch11-testing](ch11-testing/) 第11章 テスト
 - [ch12-standard-library](ch12-standard-library/) 第12章 標準ライブラリ
+- [ch13-packages](ch13-packages/) 第13章 パッケージとモジュール
 
 `broken` ディレクトリには、わざとエラーにした例があります。`out` ディレクトリには、本に載せた実行結果があります。
