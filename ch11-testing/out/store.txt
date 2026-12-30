@@ -1,0 +1,12 @@
+=== RUN   TestMemoryStore
+=== RUN   TestMemoryStore/番号と一覧の順
+=== RUN   TestMemoryStore/更新
+=== RUN   TestMemoryStore/エラー
+=== RUN   TestMemoryStore/コピー
+--- PASS: TestMemoryStore (0.00s)
+    --- PASS: TestMemoryStore/番号と一覧の順 (0.00s)
+    --- PASS: TestMemoryStore/更新 (0.00s)
+    --- PASS: TestMemoryStore/エラー (0.00s)
+    --- PASS: TestMemoryStore/コピー (0.00s)
+PASS
+ok      example.com/hello/store 0.270s

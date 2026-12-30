@@ -1,0 +1,14 @@
+=== RUN   TestFee
+=== RUN   TestFee/0円
+=== RUN   TestFee/無料の直前
+=== RUN   TestFee/ちょうど無料
+=== RUN   TestFee/負の数
+--- PASS: TestFee (0.00s)
+    --- PASS: TestFee/0円 (0.00s)
+    --- PASS: TestFee/無料の直前 (0.00s)
+    --- PASS: TestFee/ちょうど無料 (0.00s)
+    --- PASS: TestFee/負の数 (0.00s)
+=== RUN   ExampleFee
+--- PASS: ExampleFee (0.00s)
+PASS
+ok      example.com/hello/shipping      0.253s

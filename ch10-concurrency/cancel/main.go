@@ -22,6 +22,7 @@ func work(ctx context.Context, name string) string {
 // #region use
 func main() {
 	parent, cancel := context.WithCancel(context.Background())
+	defer cancel()
 	child, cancelChild := context.WithTimeout(parent, time.Minute)
 	defer cancelChild()
 

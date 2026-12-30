@@ -1,0 +1,8 @@
+goos: darwin
+goarch: arm64
+pkg: example.com/hello/join
+cpu: Apple M2 Pro
+BenchmarkPlus-12 9421 581444 ns/op 1063885 B/op 999 allocs/op
+BenchmarkBuilder-12 136838 10059 ns/op 5368 B/op 10 allocs/op
+PASS
+ok example.com/hello/join 7.152s

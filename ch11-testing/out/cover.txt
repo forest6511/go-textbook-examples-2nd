@@ -1,0 +1,1 @@
+ok      example.com/hello/first 0.244s  coverage: 66.7% of statements

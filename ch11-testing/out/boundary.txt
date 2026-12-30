@@ -1,0 +1,6 @@
+--- FAIL: TestFee (0.00s)
+    --- FAIL: TestFee/ちょうど無料 (0.00s)
+        shipping_test.go:32: Fee(5000) = 500, want 0
+FAIL
+FAIL    example.com/hello/boundary      0.294s
+FAIL
