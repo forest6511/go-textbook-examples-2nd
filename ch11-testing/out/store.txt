@@ -9,4 +9,4 @@
     --- PASS: TestMemoryStore/エラー (0.00s)
     --- PASS: TestMemoryStore/コピー (0.00s)
 PASS
-ok      example.com/hello/store 0.270s
+ok      example.com/hello/store 0.281s

@@ -2,6 +2,8 @@ package main
 
 import (
 	"errors"
+	"fmt"
+	"slices"
 	"testing"
 )
 
@@ -39,17 +41,24 @@ func testStore(t *testing.T, newStore func(t *testing.T) Store) {
 	})
 }
 
+// #endregion
+
+// #region order
 func testOrder(t *testing.T, s Store) {
-	a, b := mustAdd(t, s, "A"), mustAdd(t, s, "B")
-	if a.ID == b.ID {
-		t.Errorf("番号が重なった: %d", a.ID)
+	for i := range 10 {
+		mustAdd(t, s, fmt.Sprintf("ページ%d", i))
 	}
 	list, err := s.List(t.Context())
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(list) != 2 || list[0].ID >= list[1].ID {
-		t.Errorf("一覧が番号の順ではない: %v", list)
+	if len(list) != 10 {
+		t.Fatalf("件数 = %d, want 10", len(list))
+	}
+	for i := 1; i < len(list); i++ {
+		if list[i-1].ID >= list[i].ID {
+			t.Fatalf("番号 %d の次が %d", list[i-1].ID, list[i].ID)
+		}
 	}
 }
 
@@ -101,19 +110,49 @@ func testErrors(t *testing.T, s Store) {
 // #endregion
 
 // #region copy
-func testCopy(t *testing.T, s Store) {
-	b := mustAdd(t, s, "A")
-	b.Tags[0] = "渡した側で変更"
-	for range 2 {
-		got, err := s.Get(t.Context(), b.ID)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if got.Tags[0] != "go" {
-			t.Errorf("保存したタグが変わった: %v", got.Tags)
-		}
-		got.Tags[0] = "受け取った側で変更"
+// wantTag は、保存したタグが go のままかを確かめる
+func wantTag(t *testing.T, s Store, id int64) {
+	t.Helper()
+	b, err := s.Get(t.Context(), id)
+	if err != nil {
+		t.Fatal(err)
 	}
+	if !slices.Equal(b.Tags, []string{"go"}) {
+		t.Errorf("保存したタグ = %q, want go だけ", b.Tags)
+	}
+	clear(b.Tags) // 受け取った側で変更する
+}
+
+// #endregion
+
+// #region copytest
+func testCopy(t *testing.T, s Store) {
+	in := Bookmark{Title: "A", URL: "https://example.com/"}
+	in.Tags = []string{"go"}
+	b, err := s.Add(t.Context(), in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	clear(in.Tags)
+	clear(b.Tags)
+	wantTag(t, s, b.ID)
+	wantTag(t, s, b.ID) // 1回目の Get で受け取ったタグは変更済み
+
+	list, err := s.List(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, v := range list {
+		clear(v.Tags)
+	}
+	wantTag(t, s, b.ID)
+
+	b.Tags = []string{"go"}
+	if err := s.Update(t.Context(), b); err != nil {
+		t.Fatal(err)
+	}
+	clear(b.Tags)
+	wantTag(t, s, b.ID)
 }
 
 // #endregion

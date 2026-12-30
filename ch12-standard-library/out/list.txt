@@ -1,0 +1,2 @@
+1 Go公式 https://go.dev/ [go web]
+2 標準ライブラリ https://pkg.go.dev/std []

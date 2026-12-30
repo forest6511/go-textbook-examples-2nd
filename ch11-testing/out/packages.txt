@@ -1,3 +1,3 @@
-ok      example.com/hello/linecount     0.275s
-ok      example.com/hello/remind        0.275s
-ok      example.com/hello/poll  0.278s
+ok      example.com/hello/linecount     0.290s
+ok      example.com/hello/remind        0.293s
+ok      example.com/hello/poll  0.302s

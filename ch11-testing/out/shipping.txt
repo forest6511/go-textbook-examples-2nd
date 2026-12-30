@@ -11,4 +11,4 @@
 === RUN   ExampleFee
 --- PASS: ExampleFee (0.00s)
 PASS
-ok      example.com/hello/shipping      0.253s
+ok      example.com/hello/shipping      0.279s

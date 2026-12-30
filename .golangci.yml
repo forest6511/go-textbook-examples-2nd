@@ -12,7 +12,7 @@ linters:
         text: SA5000
       # 読むだけのファイルは、Close のエラーを調べなくてよい
       - linters: [errcheck]
-        source: '(defer|\{) f\.Close\(\)'
+        source: '(defer|\{) (f|root)\.Close\(\)'
       # 応答を読むだけなので、Close のエラーを調べなくてよい
       - linters: [errcheck]
         source: 'defer resp\.Body\.Close\(\)'

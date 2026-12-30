@@ -3,4 +3,4 @@
 --- PASS: TestFee (0.00s)
     --- PASS: TestFee/ちょうど無料 (0.00s)
 PASS
-ok      example.com/hello/shipping      0.100s
+ok      example.com/hello/shipping      0.123s
