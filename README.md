@@ -23,5 +23,6 @@ go run ./share
 - [ch12-standard-library](ch12-standard-library/) 第12章 標準ライブラリ
 - [ch13-packages](ch13-packages/) 第13章 パッケージとモジュール
 - [ch14-http-server](ch14-http-server/) 第14章 HTTPサーバー
+- [ch15-database](ch15-database/) 第15章 データベースとREST API
 
 `broken` ディレクトリには、わざとエラーにした例があります。`out` ディレクトリには、本に載せた実行結果があります。

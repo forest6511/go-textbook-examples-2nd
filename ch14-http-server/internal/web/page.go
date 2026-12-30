@@ -2,6 +2,7 @@ package web
 
 import (
 	"bytes"
+	"errors"
 	"html/template"
 	"log/slog"
 	"net/http"
@@ -72,15 +73,18 @@ func pageError(w http.ResponseWriter, err error) {
 
 // #endregion
 
-// #region handlers
+// #region index
 func (h *handler) index(w http.ResponseWriter, r *http.Request) {
 	h.render(w, r, http.StatusOK, pageData{})
 }
 
+// #endregion
+
+// #region create
 func (h *handler) create(w http.ResponseWriter, r *http.Request) {
 	r.Body = http.MaxBytesReader(w, r.Body, maxBody)
 	if err := r.ParseForm(); err != nil {
-		http.Error(w, "フォームを読めません", http.StatusBadRequest)
+		pageError(w, bodyError(err))
 		return
 	}
 	d := pageData{Title: r.FormValue("title"),
@@ -89,10 +93,15 @@ func (h *handler) create(w http.ResponseWriter, r *http.Request) {
 		Title: d.Title, URL: d.URL, Tags: strings.Fields(d.Tags),
 		CreatedAt: time.Now(),
 	})
+	// #endregion
+	// #region result
+	if e, ok := errors.AsType[*bookmark.InputError](err); ok {
+		d.Error = e.Error()
+		h.render(w, r, http.StatusBadRequest, d)
+		return
+	}
 	if err != nil {
-		status, message := errorStatus(err)
-		d.Error = message
-		h.render(w, r, status, d)
+		pageError(w, err)
 		return
 	}
 	http.Redirect(w, r, "/", http.StatusSeeOther)

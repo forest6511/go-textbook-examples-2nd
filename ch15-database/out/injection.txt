@@ -1,0 +1,3 @@
+SELECT COUNT(*) FROM memo WHERE owner = 'x' OR '1'='1'
+3 件 <nil>
+0 件 <nil>

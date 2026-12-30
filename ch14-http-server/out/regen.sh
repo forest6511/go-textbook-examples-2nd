@@ -63,8 +63,8 @@ api=localhost:8000/api/bookmarks
 start cmd/server
 {
   show "curl $api"
-  show "curl -d '{\"title\":\"Go公式\",\"url\":\"https://go.dev/\",\"tags\":[\"go\"]}' \\
-  $api"
+  show "curl $api \\
+  -d '{\"title\":\"Go公式\",\"url\":\"https://go.dev/\",\"tags\":[\"go\"]}'"
   show "curl $api/1"
 } | save api
 {
@@ -79,7 +79,7 @@ if "$work/app" >"$work/busy" 2>&1; then
   echo "使用中のポートで起動できてしまった" >&2
   exit 1
 fi
-grep ERROR "$work/busy" | save busy
+save busy <"$work/busy"
 stop INT
 { head -n 1 "$work/log"; tail -n 4 "$work/log"; } | save server-log
 go test ./... | grep -v 'no test files' | save test

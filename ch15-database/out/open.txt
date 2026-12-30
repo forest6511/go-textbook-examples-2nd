@@ -1,0 +1,4 @@
+Open: <nil>
+Ping: <nil>
+Open: <nil>
+Ping: unable to open database file (14)

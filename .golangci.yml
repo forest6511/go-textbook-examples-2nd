@@ -13,6 +13,9 @@ linters:
       # 読むだけのファイルは、Close のエラーを調べなくてよい
       - linters: [errcheck]
         source: '(defer|\{) (f|root)\.Close\(\)'
+      # 失敗は rows.Err と Commit で調べる。Rollback は Commit した後に呼ばれるとエラーを返す
+      - linters: [errcheck]
+        source: 'defer (rows|db|s)\.Close\(\)|defer tx\.Rollback\(\)'
       # 応答を読むだけなので、Close のエラーを調べなくてよい
       - linters: [errcheck]
         source: 'defer resp\.Body\.Close\(\)'

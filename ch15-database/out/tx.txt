@@ -1,0 +1,5 @@
+始める前: 0 件 <nil>
+トランザクションあり: 0 件 constraint failed: NOT NULL constraint
+failed: tags.name (1299)
+トランザクションなし: 1 件 constraint failed: NOT NULL constraint
+failed: tags.name (1299)

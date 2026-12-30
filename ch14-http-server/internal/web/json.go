@@ -58,15 +58,18 @@ func readJSON(w http.ResponseWriter, r *http.Request, v any) error {
 	body := http.MaxBytesReader(w, r.Body, maxBody)
 	strict := json.RejectUnknownMembers(true)
 	err := json.UnmarshalRead(body, v, strict)
-	if err == nil {
-		return nil
+	if err != nil {
+		return bodyError(err)
 	}
+	return nil
+}
+
+// bodyError は、大きすぎるとき以外を、入力のエラーに変える
+func bodyError(err error) error {
 	if _, ok := errors.AsType[*http.MaxBytesError](err); ok {
 		return err
 	}
-	return &bookmark.InputError{
-		Field: "body", Reason: "JSONが正しくありません",
-	}
+	return &bookmark.InputError{Field: "body", Reason: "読めません"}
 }
 
 // #endregion
