@@ -1,0 +1,3 @@
+# example.com/hello
+./main.go:10:19: in call to empty, cannot infer T (declared at
+./main.go:5:12)

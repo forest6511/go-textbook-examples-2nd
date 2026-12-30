@@ -1,2 +1,3 @@
 エラー: 設定を読み込む: 待ち時間を読む: strconv.Atoi: parsing "3O":
 invalid syntax
+exit status 1

@@ -3,6 +3,7 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"strconv"
 )
 
@@ -31,7 +32,8 @@ func start() error {
 
 func main() {
 	if err := start(); err != nil {
-		fmt.Println("エラー:", err)
+		fmt.Fprintln(os.Stderr, "エラー:", err)
+		os.Exit(1)
 	}
 }
 

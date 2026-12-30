@@ -21,7 +21,7 @@ func order(need, have int) error {
 }
 
 func main() {
-	err := fmt.Errorf("注文: %w", order(5, 3))
+	err := order(5, 3)
 	if e, ok := errors.AsType[*ShortageError](err); ok {
 		fmt.Println(err)
 		fmt.Println("あと", e.Need-e.Have, "個足りません")

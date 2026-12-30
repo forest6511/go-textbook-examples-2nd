@@ -17,5 +17,6 @@ go run ./share
 - [ch06-slices-maps](ch06-slices-maps/) 第6章 スライスとマップ
 - [ch07-interfaces](ch07-interfaces/) 第7章 インターフェース
 - [ch08-errors](ch08-errors/) 第8章 エラー処理
+- [ch09-generics](ch09-generics/) 第9章 ジェネリクス
 
 `broken` ディレクトリには、わざとエラーにした例があります。`out` ディレクトリには、本に載せた実行結果があります。

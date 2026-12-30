@@ -25,8 +25,15 @@ func register(age int) error {
 // #endregion
 
 // #region use
+func signUp(age int) error {
+	if err := register(age); err != nil {
+		return fmt.Errorf("登録: %w", err)
+	}
+	return nil
+}
+
 func main() {
-	err := fmt.Errorf("登録: %w", register(-1))
+	err := signUp(-1)
 
 	var e *InputError
 	if errors.As(err, &e) {

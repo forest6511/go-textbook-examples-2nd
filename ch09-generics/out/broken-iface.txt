@@ -1,0 +1,3 @@
+# example.com/hello
+./main.go:6:5: interface method must have no type parameters
+./main.go:6:31: undefined: U
