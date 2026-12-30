@@ -7,6 +7,7 @@ import (
 	"time"
 )
 
+// #region type
 type Bookmark struct {
 	ID        int64
 	Title     string
@@ -14,6 +15,8 @@ type Bookmark struct {
 	Tags      []string
 	CreatedAt time.Time
 }
+
+// #endregion
 
 // #region filter
 // Filter は、keep が true を返した要素だけを、新しいスライスで返す

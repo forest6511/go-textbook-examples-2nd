@@ -13,6 +13,9 @@ linters:
       # 読むだけのファイルは、Close のエラーを調べなくてよい
       - linters: [errcheck]
         source: 'defer f\.Close\(\)'
+      # 応答を読むだけなので、Close のエラーを調べなくてよい
+      - linters: [errcheck]
+        source: 'defer resp\.Body\.Close\(\)'
       # 値レシーバで変えても元に反映されないことを見せる例
       - path: (valuerecv|exercises/ex1)/main.go
         linters: [staticcheck]

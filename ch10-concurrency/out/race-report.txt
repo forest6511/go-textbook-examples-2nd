@@ -1,0 +1,8 @@
+WARNING: DATA RACE
+Read by goroutine 8:
+  main.main.func1()
+      race/main.go:14
+
+Previous write by goroutine 7:
+  main.main.func1()
+      race/main.go:14

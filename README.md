@@ -18,5 +18,6 @@ go run ./share
 - [ch07-interfaces](ch07-interfaces/) 第7章 インターフェース
 - [ch08-errors](ch08-errors/) 第8章 エラー処理
 - [ch09-generics](ch09-generics/) 第9章 ジェネリクス
+- [ch10-concurrency](ch10-concurrency/) 第10章 並行処理
 
 `broken` ディレクトリには、わざとエラーにした例があります。`out` ディレクトリには、本に載せた実行結果があります。

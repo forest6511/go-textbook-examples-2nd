@@ -1,0 +1,5 @@
+200 OK https://go.dev/
+200 OK https://pkg.go.dev/
+404 Not Found https://go.dev/no-such-page
+失敗: Get "https://no-such-host.invalid/": dial tcp: lookup
+no-such-host.invalid: no such host

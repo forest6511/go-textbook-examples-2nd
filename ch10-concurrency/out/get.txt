@@ -1,0 +1,4 @@
+200 OK <nil>
+404 Not Found <nil>
+ 応答を受け取る: Get "https://no-such-host.invalid/": dial tcp:
+lookup no-such-host.invalid: no such host
