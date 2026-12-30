@@ -1,0 +1,1 @@
+エラー: strconv.Atoi: parsing "3O": invalid syntax

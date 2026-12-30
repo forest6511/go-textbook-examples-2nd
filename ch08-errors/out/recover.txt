@@ -1,0 +1,4 @@
+集計 が止まりました: runtime error: index out of range [5] with
+length 3
+1
+<nil>

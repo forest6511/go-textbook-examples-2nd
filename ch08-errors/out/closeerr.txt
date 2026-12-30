@@ -1,0 +1,2 @@
+<nil>
+保存先を作る: open no-such-dir/memo.txt: no such file or directory

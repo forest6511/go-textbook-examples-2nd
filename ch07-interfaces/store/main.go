@@ -19,10 +19,11 @@ func printTitles(s Store) error {
 // #region main
 func main() {
 	s := NewMemoryStore()
-	for _, b := range []Bookmark{
+	samples := []Bookmark{
 		{Title: "Go公式", URL: "https://go.dev/", Tags: []string{"go"}},
 		{Title: "標準ライブラリ", URL: "https://pkg.go.dev/std"},
-	} {
+	}
+	for _, b := range samples {
 		if _, err := s.Add(b); err != nil {
 			fmt.Println("エラー:", err)
 			return

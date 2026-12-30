@@ -1,0 +1,4 @@
+30
+エラー: 年齢 "三十" を読む: strconv.Atoi: parsing "三十": invalid
+syntax
+エラー: 年齢 200 は範囲外です
