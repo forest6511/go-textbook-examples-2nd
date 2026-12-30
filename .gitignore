@@ -4,6 +4,10 @@
 !.env.example
 *.pem
 *.key
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
 
 # 実行して出来るファイル
 *.db
