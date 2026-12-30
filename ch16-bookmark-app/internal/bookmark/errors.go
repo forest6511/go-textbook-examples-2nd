@@ -37,7 +37,7 @@ func (b Bookmark) Validate() error {
 		f := strings.Fields(tag)
 		if len(f) != 1 || f[0] != tag {
 			return &InputError{
-				Field: "tags", Reason: "空のタグか、空白が入っています",
+				Field: "tags", Reason: "空か、空白が入っています",
 			}
 		}
 	}
